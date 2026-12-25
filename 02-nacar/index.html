@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El archivo corrupto · Archivo de nosotros</title>
+  <link rel="stylesheet" href="../assets/estilo.css">
+  <script defer src="../assets/reparar.js"></script>
+  <style>
+    .cabecera {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: clamp(2px, 1vw, 8px);
+      margin: 0 0 1rem;
+      padding: clamp(.4rem, 2.5vw, .85rem);
+      background: #eeeee2;
+      border-left: 3px solid var(--verde);
+      font: 600 clamp(.75rem, 3.25vw, 1.15rem)/1 ui-monospace, monospace;
+    }
+    .cabecera > * {
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      min-height: 2.75rem;
+      margin: 0;
+    }
+    .cabecera input {
+      width: 100%;
+      border-color: var(--verde);
+      padding: 0;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .descargar-archivo { display: inline-block; margin: .9rem 0 0; color: var(--verde); }
+    .ilustracion { display: block; width: auto; max-width: 100%; max-height: 78svh; height: auto; margin: 0 auto; }
+  </style>
+</head>
+<body>
+<main id="mision">
+  <p class="etapa">Archivo de nosotros · 02 / 04</p>
+  <h1>El archivo corrupto</h1>
+  <p>Recuperé <code>registro.bin</code>. Tres de sus primeros ocho bytes quedaron ilegibles. Identificá el formato a partir de los bytes que sobrevivieron y completá los casilleros en hexadecimal.</p>
+  <form id="reparacion">
+    <div class="cabecera" role="group" aria-label="Primeros ocho bytes del archivo">
+      <span>89</span>
+      <input name="byte2" aria-label="Byte 2" placeholder="??" pattern="[0-9A-Fa-f]{2}" maxlength="2" autocapitalize="characters" autocomplete="off" spellcheck="false" required>
+      <span>4E</span>
+      <span>47</span>
+      <input name="byte5" aria-label="Byte 5" placeholder="??" pattern="[0-9A-Fa-f]{2}" maxlength="2" autocapitalize="characters" autocomplete="off" spellcheck="false" required>
+      <span>0A</span>
+      <input name="byte7" aria-label="Byte 7" placeholder="??" pattern="[0-9A-Fa-f]{2}" maxlength="2" autocapitalize="characters" autocomplete="off" spellcheck="false" required>
+      <span>0A</span>
+    </div>
+    <button>Reparar y abrir</button>
+    <p class="estado" role="status"></p>
+  </form>
+  <a class="descargar-archivo" href="../assets/registro.bin" download="registro.bin">Descargar archivo dañado</a>
+</main>
+</body>
+</html>

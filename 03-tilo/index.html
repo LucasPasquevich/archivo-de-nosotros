@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>El deploy roto · Archivo de nosotros</title>
+  <link rel="stylesheet" href="../assets/estilo.css">
+  <script defer src="../assets/deploy.js"></script>
+  <style>
+    #parches { display:grid; gap:.75rem; }
+    .parche { margin:0; background:#eeeee2; border:1px solid var(--borde); padding:.75rem; }
+    .parche legend { padding:0 .35rem; font-weight:650; }
+    .parche select {
+      display:block; width:100%; margin-top:.35rem; min-height:2.75rem;
+      padding:.5rem; font:inherit; color:var(--tinta); background:white; border:1px solid var(--borde);
+    }
+    #diagnostico { margin-block:.85rem; overflow-wrap:anywhere; white-space:pre-wrap; }
+    #salida { white-space:pre-wrap; overflow-wrap:anywhere; }
+  </style>
+</head>
+<body>
+<main>
+  <p class="etapa">Archivo de nosotros · 03 / 04</p>
+  <section id="desafio" aria-labelledby="titulo">
+    <h1 id="titulo">El deploy roto</h1>
+    <p>El último deploy dejó en blanco la pantalla del próximo destino. Revisá los archivos y corregí la ruta, el selector y la regla de CSS. El diagnóstico se detiene en la primera falla.</p>
+    <details class="herramienta">
+      <summary>Ver archivos del deploy</summary>
+      <pre><code>Archivo de datos
+./data/punto.json
+
+index.html
+&lt;output id="coordenadas"&gt;&lt;/output&gt;
+
+estilo.css
+#coordenadas {
+  display: none;
+}</code></pre>
+    </details>
+    <form id="deploy">
+      <div id="parches">
+        <fieldset class="parche">
+          <legend>1. Carga de datos</legend>
+          <label for="ruta">Ruta que usa <code>fetch()</code></label>
+          <select id="ruta" name="ruta">
+            <option value="./punto.json">./punto.json</option>
+            <option value="./data/punto.js">./data/punto.js</option>
+            <option value="./data/punto.json">./data/punto.json</option>
+          </select>
+        </fieldset>
+        <fieldset class="parche">
+          <legend>2. Elemento de salida</legend>
+          <label for="selector">Selector que usa <code>querySelector()</code></label>
+          <select id="selector" name="selector">
+            <option value="#coordenada">#coordenada</option>
+            <option value=".coordenadas">.coordenadas</option>
+            <option value="#coordenadas">#coordenadas</option>
+          </select>
+        </fieldset>
+        <fieldset class="parche">
+          <legend>3. Visibilidad</legend>
+          <label for="regla">Declaración que se agrega al final de la regla</label>
+          <select id="regla" name="regla">
+            <option value="display: none">display: none</option>
+            <option value="display: block">display: block</option>
+            <option value="visibility: visible">visibility: visible</option>
+          </select>
+        </fieldset>
+      </div>
+      <pre id="diagnostico" role="status" aria-live="polite">GET ./punto.json → 404</pre>
+      <button>Probar deploy</button>
+    </form>
+  </section>
+  <section id="destino" hidden aria-labelledby="titulo-destino">
+    <h1 id="titulo-destino" tabindex="-1">Salida recuperada</h1>
+    <p id="qr-faltante" hidden>El deploy ya funciona. Abrí la misión desde el QR del paquete 2 para recuperar la salida.</p>
+    <pre id="salida" hidden></pre>
+  </section>
+</main>
+</body>
+</html>

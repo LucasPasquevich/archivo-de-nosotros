@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El archivo de Luna · Archivo de nosotros</title>
+  <link rel="stylesheet" href="assets/estilo.css">
+  <script defer src="assets/luna.js"></script>
+</head>
+<body>
+<main>
+  <p class="etapa">Archivo de nosotros · 01 / 04</p>
+  <h1>El archivo de Luna</h1>
+  <form id="entrada">
+    <label for="clave">Contraseña</label>
+    <div class="campos">
+      <input id="clave" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" required>
+      <button type="submit">Abrir archivo</button>
+    </div>
+    <p id="estado" class="estado" role="status"></p>
+  </form>
+  <section id="revelado" hidden aria-label="Foto de Luna">
+    <img id="luna" class="foto" alt="Luna mira a cámara desde el sillón" width="720" height="1280">
+    <a id="descarga" class="boton" download="Foto_luna.jpeg">Descargar foto original</a>
+  </section>
+</main>
+</body>
+</html>
